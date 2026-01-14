@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: utils/utils.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: utils/utils.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * Agrupa los elementos de un array según una función de selección.
+ *
+ * @param {Array} array - Lista de elementos a agrupar.
+ * @param {Function} selectorFn - Función que indica por qué propiedad agrupar.
+ * @returns {Object} Un objeto con los grupos.
+ * @example
+ * groupBy(
+ *   [{ tipo: 'arma' }, { tipo: 'poción' }, { tipo: 'arma' }],
+ *   item => item.tipo
+ * );
+ * // Devuelve: { arma: [...], poción: [...] }
+ */
+export function groupBy(array, selectorFn) {
+    const grouped = {};
+    // Recorremos cada elemento del array
+    for (const item of array) {
+        // Obtenemos la clave del grupo usando la función pasada como parámetro
+        const key = selectorFn(item);
+        // Si el grupo aún no existe dentro del objeto, lo inicializamos como un array vacío
+        if (!grouped[key]) {
+            grouped[key] = [];
+        }
+        // Añadimos el elemento actual dentro del grupo correspondiente
+        grouped[key].push(item);
+        console.log(grouped)
+
+    }
+    return grouped;
+}
+
+/**
+ * Formateador de números a euros según la convención española.
+ * Intl.NumberFormat() clase de JS para formatear números
+ * @example
+ * EUR.format(1500); // "1.500,00 €"
+ */
+export const EUR = new Intl.NumberFormat('es-ES', {
+    style: 'currency',
+    currency: 'EUR'
+});
+
+/**
+ * 
+ * @param {object} jugador - valida si el jugador esta definido o es null se detiene la funcion
+ * @param {number} num - busca el ids con los numeros indicados en el html
+ * @returns - si no es jugador se para .
+ */
+
+export function actualizarFormulario(jugador, num) {
+
+    if (!jugador) return;
+
+    const imagen = document.getElementById(`imgJugadorScene-${num}`);
+    const nombre = document.getElementById(`nameJugadorScene-${num}`);
+    const ataque = document.getElementById(`atak-${num}`);
+    const defensa = document.getElementById(`def-${num}`);
+    const vida = document.getElementById(`hp-${num}`);
+    const puntos = document.getElementById(`pts-${num}`);
+
+    if (imagen) imagen.src = jugador.avatar;
+    if (nombre) nombre.textContent = jugador.nombre;
+    if (ataque) ataque.textContent = jugador.ataqueTotal;
+    if (defensa) defensa.textContent = jugador.defensaTotal;
+    if (vida) vida.textContent = `${jugador.vidaTotal}`;
+    if (puntos) puntos.textContent = jugador.puntos;
+
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Enemigo_Enemigo.html">Enemigo</a></li><li><a href="JefeFinal_JefeFinal.html">JefeFinal</a></li><li><a href="Jugador_Jugador.html">Jugador</a></li><li><a href="Producto_Producto.html">Producto</a></li></ul><h3>Global</h3><ul><li><a href="global.html#EUR">EUR</a></li><li><a href="global.html#PARTIDAS_POR_DEFECTO">PARTIDAS_POR_DEFECTO</a></li><li><a href="global.html#actualizarCesta">actualizarCesta</a></li><li><a href="global.html#actualizarFormulario">actualizarFormulario</a></li><li><a href="global.html#actualizarfooter">actualizarfooter</a></li><li><a href="global.html#agruparPorNivel">agruparPorNivel</a></li><li><a href="global.html#aplicarDescuentoPorRareza">aplicarDescuentoPorRareza</a></li><li><a href="global.html#batalla">batalla</a></li><li><a href="global.html#buscarProducto">buscarProducto</a></li><li><a href="global.html#describirProducto">describirProducto</a></li><li><a href="global.html#filtrarPorRareza">filtrarPorRareza</a></li><li><a href="global.html#generarBatallaActual">generarBatallaActual</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guardarRakingLocalStore">guardarRakingLocalStore</a></li><li><a href="global.html#mostraMonedasAnimadas">mostraMonedasAnimadas</a></li><li><a href="global.html#mostrarRanking">mostrarRanking</a></li><li><a href="global.html#obtenerRarezasUnicas">obtenerRarezasUnicas</a></li><li><a href="global.html#rankingPorDefecto">rankingPorDefecto</a></li><li><a href="global.html#rankingReino">rankingReino</a></li><li><a href="global.html#showScene">showScene</a></li><li><a href="global.html#verResultadoFinal">verResultadoFinal</a></li><li><a href="global.html#verTablaRanking">verTablaRanking</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Wed Jan 14 2026 11:58:54 GMT+0100 (hora estándar de Europa central)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

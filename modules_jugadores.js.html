@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: modules/jugadores.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: modules/jugadores.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>import { groupBy } from '../utils/utils.js';
+
+export class Jugador {
+  nombre;
+  puntos;
+  inventario;
+  vidaBase;
+  vidaActual;
+  avatar;
+  ataqueInicio;
+  defensaInicio;
+  dinero;
+
+  /**
+   * Crea una nueva instancia de Jugador.
+   * @param {string} nombre - Nombre del jugador.
+   */
+  constructor(nombre, avatar,ataque,defensa,vidaExtra,dinero = 500) {
+    this.nombre = nombre;
+    this.avatar = avatar;
+    this.ataqueInicio = ataque;
+    this.defensaInicio = defensa;
+    this.vidaBase = 100 + vidaExtra;
+    this.vidaActual = this.vidaBase;
+    this.dinero = dinero;
+    this.puntos = 0;
+    this.inventario = [];
+  
+   
+  }
+
+    /**
+   * Calcula el total de ataque del jugador basado en los bonus de sus ítems.
+   * @returns {number} Puntos de ataque totales.
+   */
+  get ataqueTotal() {
+     let sumaBonusItems = this.inventario.reduce((total, item) => total + (item.bonus.ataque || 0), 0);
+    return this.ataqueInicio + sumaBonusItems
+  }
+
+  /**
+   * Calcula el total de defensa del jugador basado en los bonus de sus ítems.
+   * @returns {number} Puntos de defensa totales.
+   */
+  get defensaTotal() {
+ let sumaBonusItems = this.inventario.reduce((total, item) => total + (item.bonus.defensa || 0), 0);
+    return this.defensaInicio + sumaBonusItems;
+  }
+  /**
+   * calcula la vida máxima total incluyendo los bonus de los consumibles.
+   * independiente de this.vida, que es la vida actual durante la batalla.
+   */
+  get vidaTotal() {
+     let sumaBonusItems = this.inventario.reduce((total, item) => total + (item.bonus.vida || 0), 0);
+    return this.vidaBase + sumaBonusItems
+  }
+
+  /**
+   * Añade un objeto al inventario del jugador.
+   * Se utiliza `structuredClone` para evitar modificar el objeto original.
+   * @param {Object} itemComprado - Objeto que se añadirá al inventario.
+   */
+  añadirItem(itemComprado) {
+    this.inventario.push(structuredClone(itemComprado));
+   
+    if (itemComprado.bonus &amp;&amp; itemComprado.bonus.vida) {
+        this.vidaActual += itemComprado.bonus.vida;
+    }
+  }
+
+  /**
+   * Incrementa los puntos del jugador.
+   * @param {number} cantidad - Cantidad de puntos a añadir.
+   */
+  ganarPuntos(cantidad) {
+    this.puntos += cantidad;
+  }
+
+  /**
+   * 
+   * @param {number} precio - cuanto vale lo que compra
+   * @returns {boolean} - Devuelve true si se pudo pagar , o false si no.
+   */
+  pagarCompra(precio){
+    if (this.dinero >= precio) {
+        this.dinero -= precio;
+        return true;
+    }else{
+        return false;
+    }
+  }
+
+
+
+  /**
+   * Agrupa los ítems del inventario por tipo.
+   * @returns {Object} Un objeto con listas de objetos agrupados por tipo.
+   */
+  inventarioPorTipo() {
+    return groupBy(this.inventario, item => item.tipo);
+  }
+
+  /**
+   * Devuelve una presentación detallada del jugador.
+   * @returns {Object} Descripción formateada del jugador.
+   */
+  mostrarJugador() {
+    return `
+      👤 ${this.nombre}
+      🪙 Dinero: ${this.dinero}
+      ❤️ Vida: ${this.vidaActual}/${this.vidaTotal}
+      ⭐ Puntos: ${this.puntos}
+      ⚔️ Ataque total: ${this.ataqueTotal}
+      🛡️ Defensa total: ${this.defensaTotal}
+      🎒 Inventario: ${this.inventario.length > 0
+        ? this.inventario.map(item => item.nombre).join(', ')
+        : 'Vacío'}
+    `;
+  }
+
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Enemigo_Enemigo.html">Enemigo</a></li><li><a href="JefeFinal_JefeFinal.html">JefeFinal</a></li><li><a href="Jugador_Jugador.html">Jugador</a></li><li><a href="Producto_Producto.html">Producto</a></li></ul><h3>Global</h3><ul><li><a href="global.html#EUR">EUR</a></li><li><a href="global.html#PARTIDAS_POR_DEFECTO">PARTIDAS_POR_DEFECTO</a></li><li><a href="global.html#actualizarCesta">actualizarCesta</a></li><li><a href="global.html#actualizarFormulario">actualizarFormulario</a></li><li><a href="global.html#actualizarfooter">actualizarfooter</a></li><li><a href="global.html#agruparPorNivel">agruparPorNivel</a></li><li><a href="global.html#aplicarDescuentoPorRareza">aplicarDescuentoPorRareza</a></li><li><a href="global.html#batalla">batalla</a></li><li><a href="global.html#buscarProducto">buscarProducto</a></li><li><a href="global.html#describirProducto">describirProducto</a></li><li><a href="global.html#filtrarPorRareza">filtrarPorRareza</a></li><li><a href="global.html#generarBatallaActual">generarBatallaActual</a></li><li><a href="global.html#groupBy">groupBy</a></li><li><a href="global.html#guardarRakingLocalStore">guardarRakingLocalStore</a></li><li><a href="global.html#mostraMonedasAnimadas">mostraMonedasAnimadas</a></li><li><a href="global.html#mostrarRanking">mostrarRanking</a></li><li><a href="global.html#obtenerRarezasUnicas">obtenerRarezasUnicas</a></li><li><a href="global.html#rankingPorDefecto">rankingPorDefecto</a></li><li><a href="global.html#rankingReino">rankingReino</a></li><li><a href="global.html#showScene">showScene</a></li><li><a href="global.html#verResultadoFinal">verResultadoFinal</a></li><li><a href="global.html#verTablaRanking">verTablaRanking</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Wed Jan 14 2026 11:58:54 GMT+0100 (hora estándar de Europa central)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>
